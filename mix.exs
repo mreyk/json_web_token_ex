@@ -5,7 +5,7 @@ defmodule JsonWebToken.Mixfile do
     [
       app: :json_web_token,
       version: "0.2.10",
-      elixir: "~> 1.4",
+      elixir: "~> 1.12",
       build_embedded: Mix.env == :prod,
       start_permanent: Mix.env == :prod,
       deps: deps(),
@@ -24,6 +24,9 @@ defmodule JsonWebToken.Mixfile do
         :crypto,
         :logger,
         :public_key
+      ],
+      extra_applications: [
+        :poison
       ]
     ]
   end
@@ -39,10 +42,10 @@ defmodule JsonWebToken.Mixfile do
   # Type `mix help deps` for more examples and options
   defp deps do
     [
-      {:earmark, "~> 1.2", only: :dev},
-      {:ex_doc, "~> 0.16", only: :dev},
-      {:excoveralls, "~> 0.7", only: :test},
-      {:poison, "~> 3.1"}
+      {:earmark, "~> 1.4.15", only: :dev},
+      {:ex_doc, "~> 0.25.2", only: :dev},
+      {:excoveralls, "~> 0.14.2", only: :test},
+      {:poison, "~> 3.1.0"}
     ]
   end
 

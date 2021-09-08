@@ -21,7 +21,7 @@ defmodule JsonWebToken.Util do
 
   defp arithmetic_compare(<<x, left :: binary>>, <<y, right :: binary>>, acc) do
     import Bitwise
-    arithmetic_compare(left, right, acc ||| (x ^^^ y))
+    arithmetic_compare(left, right, acc ||| Bitwise.bxor(x, y))
   end
   defp arithmetic_compare("", "", acc), do: acc
 
