@@ -3,7 +3,7 @@ defmodule JsonWebToken.Algorithm.RsaUtil do
 
   @doc "Load an RSA private key from a string"
   def private_key(key) do
-    {:RSAPrivateKey, :'two-prime', n, e, d, _p, _q, _e1, _e2, _c, _other} =
+    {:RSAPrivateKey, :"two-prime", n, e, d, _p, _q, _e1, _e2, _c, _other} =
       entry_decode(key)
     [e, n, d]
   end
